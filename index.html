@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Évaluation Rangoli – ELTV</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f7;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+.container {
+    background: white;
+    max-width: 900px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.15);
+}
+
+label {
+    font-weight: bold;
+}
+
+input[type="text"] {
+    width: 200px;
+}
+
+input[type="number"] {
+    width: 60px;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    vertical-align: middle;
+}
+
+th {
+    background: #e8e8e8;
+}
+
+.criteria {
+    text-align: left;
+}
+
+.total {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    color: #000;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    max-height: 300px;
+    margin: 15px auto;
+    border: 1px solid #ccc;
+}
+
+/* Impression PDF */
+@media print {
+    button {
+        display: none;
+    }
+    body {
+        background: white;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Évaluation Rangoli – ELTV</h1>
+
+<p>
+    <label>Nom de l’élève :</label>
+    <input type="text">
+    &nbsp;&nbsp;&nbsp;
+    <label>Classe :</label>
+    <input type="text">
+</p>
+
+<p>
+    <label>Importer l’image du rangoli :</label>
+    <input type="file" accept="image/*" onchange="chargerImage(event)">
+</p>
+
+<img id="imageRangoli">
+
+<table>
+<tr>
+    <th>Critère</th>
+    <th>Note</th>
+    <th>Max</th>
+</tr>
+
+<tr>
+    <td class="criteria">Respect du thème</td>
+    <td><input type="number" min="0" max="3" oninput="calculer()"></td>
+    <td>3</td>
+</tr>
+
+<tr>
+    <td class="criteria">Organisation et symétrie</td>
+    <td><input type="number" min="0" max="4" oninput="calculer()"></td>
+    <td>4</td>
+</tr>
+
+<tr>
+    <td class="criteria">Soin et propreté</td>
+    <td><input type="number" min="0" max="4" oninput="calculer()"></td>
+    <td>4</td>
+</tr>
+
+<tr>
+    <td class="criteria">
+        <strong>Choix et harmonie des couleurs</strong><br>
+        <small>
+            • couleurs harmonieuses<br>
+            • bon contraste / lisibilité<br>
+            • répartition équilibrée<br>
+            • choix réfléchi
+        </small>
+    </td>
+    <td><input type="number" min="0" max="4" oninput="calculer()"></td>
+    <td>4</td>
+</tr>
+
+<tr>
+    <td class="criteria">Créativité et originalité</td>
+    <td><input type="number" min="0" max="3" oninput="calculer()"></td>
+    <td>3</td>
+</tr>
+
+<tr>
+    <td class="criteria">Respect des consignes</td>
+    <td><input type="number" min="0" max="2" oninput="calculer()"></td>
+    <td>2</td>
+</tr>
+
+</table>
+
+<div class="total">
+    Note finale : <span id="total">0</span> / 20
+</div>
+
+<div style="text-align:center">
+    <button onclick="window.print()">🖨️ Imprimer / Enregistrer en PDF</button>
+</div>
+
+</div>
+
+<script>
+function calculer() {
+    let notes = document.querySelectorAll('input[type="number"]');
+    let total = 0;
+    notes.forEach(n => total += Number(n.value));
+    document.getElementById("total").textContent = total;
+}
+
+function chargerImage(event) {
+    const img = document.getElementById("imageRangoli");
+    img.src = URL.createObjectURL(event.target.files[0]);
+}
+</script>
+
+</body>
+</html>
